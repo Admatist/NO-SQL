@@ -1,0 +1,18 @@
+# Локальный учебный стенд: MongoDB слушает только 127.0.0.1, доступна по паролю.
+services:
+  mongo:
+    image: mongo:7.0
+    container_name: lab15-mongo
+    ports:
+      - "127.0.0.1:27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD}
+      MONGO_APP_PASSWORD: ${MONGO_APP_PASSWORD}
+      MONGO_RO_PASSWORD: ${MONGO_RO_PASSWORD}
+    volumes:
+      - lab15-data:/data/db
+      - ./docker/init-users.js:/docker-entrypoint-initdb.d/init-users.js:ro
+
+volumes:
+  lab15-data:
